@@ -1,4 +1,10 @@
-import { createLayout } from 'utils-layout';
+import { createLayout, desktopHudLayout, setReelFrameSize } from 'utils-layout';
+
+import { BOARD_SIZES } from './constants';
+import { reelFrameForBoard } from './reelFrame';
+
+const reelFrame = reelFrameForBoard(BOARD_SIZES.width, BOARD_SIZES.height);
+setReelFrameSize(reelFrame.width, reelFrame.height);
 
 export const { stateLayout, stateLayoutDerived } = createLayout({
 	backgroundRatio: {
@@ -12,3 +18,15 @@ export const { stateLayout, stateLayoutDerived } = createLayout({
 		portrait: { width: 800, height: 1422 },
 	},
 });
+
+const baseMainLayout = stateLayoutDerived.mainLayout;
+
+stateLayoutDerived.mainLayout = () => {
+	const base = baseMainLayout();
+	if (stateLayoutDerived.layoutType() !== 'desktop') return base;
+
+	const { width, height } = stateLayoutDerived.canvasSizes();
+	const hud = desktopHudLayout(width, height);
+
+	return { ...base, scale: hud.reel.scale };
+};

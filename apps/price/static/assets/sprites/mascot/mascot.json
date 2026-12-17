@@ -1,0 +1,773 @@
+{
+  "frames": {
+    "mascot_00.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_01.png": {
+      "frame": {
+        "x": 258,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_02.png": {
+      "frame": {
+        "x": 516,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_03.png": {
+      "frame": {
+        "x": 774,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_04.png": {
+      "frame": {
+        "x": 1032,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_05.png": {
+      "frame": {
+        "x": 1290,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_06.png": {
+      "frame": {
+        "x": 1548,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_07.png": {
+      "frame": {
+        "x": 1806,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_08.png": {
+      "frame": {
+        "x": 2064,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_09.png": {
+      "frame": {
+        "x": 0,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_10.png": {
+      "frame": {
+        "x": 258,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_11.png": {
+      "frame": {
+        "x": 516,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_12.png": {
+      "frame": {
+        "x": 774,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_13.png": {
+      "frame": {
+        "x": 1032,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_14.png": {
+      "frame": {
+        "x": 1290,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_15.png": {
+      "frame": {
+        "x": 1548,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_16.png": {
+      "frame": {
+        "x": 1806,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_17.png": {
+      "frame": {
+        "x": 2064,
+        "y": 516,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_18.png": {
+      "frame": {
+        "x": 0,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_19.png": {
+      "frame": {
+        "x": 258,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_20.png": {
+      "frame": {
+        "x": 516,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_21.png": {
+      "frame": {
+        "x": 774,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_22.png": {
+      "frame": {
+        "x": 1032,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_23.png": {
+      "frame": {
+        "x": 1290,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_24.png": {
+      "frame": {
+        "x": 1548,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_25.png": {
+      "frame": {
+        "x": 1806,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_26.png": {
+      "frame": {
+        "x": 2064,
+        "y": 1032,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_27.png": {
+      "frame": {
+        "x": 0,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_28.png": {
+      "frame": {
+        "x": 258,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_29.png": {
+      "frame": {
+        "x": 516,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_30.png": {
+      "frame": {
+        "x": 774,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_31.png": {
+      "frame": {
+        "x": 1032,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_32.png": {
+      "frame": {
+        "x": 1290,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_33.png": {
+      "frame": {
+        "x": 1548,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_34.png": {
+      "frame": {
+        "x": 1806,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    },
+    "mascot_35.png": {
+      "frame": {
+        "x": 2064,
+        "y": 1548,
+        "w": 258,
+        "h": 516
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 516
+      },
+      "sourceSize": {
+        "w": 258,
+        "h": 516
+      }
+    }
+  },
+  "animations": {
+    "mascot": [
+      "mascot_00.png",
+      "mascot_01.png",
+      "mascot_02.png",
+      "mascot_03.png",
+      "mascot_04.png",
+      "mascot_05.png",
+      "mascot_06.png",
+      "mascot_07.png",
+      "mascot_08.png",
+      "mascot_09.png",
+      "mascot_10.png",
+      "mascot_11.png",
+      "mascot_12.png",
+      "mascot_13.png",
+      "mascot_14.png",
+      "mascot_15.png",
+      "mascot_16.png",
+      "mascot_17.png",
+      "mascot_18.png",
+      "mascot_19.png",
+      "mascot_20.png",
+      "mascot_21.png",
+      "mascot_22.png",
+      "mascot_23.png",
+      "mascot_24.png",
+      "mascot_25.png",
+      "mascot_26.png",
+      "mascot_27.png",
+      "mascot_28.png",
+      "mascot_29.png",
+      "mascot_30.png",
+      "mascot_31.png",
+      "mascot_32.png",
+      "mascot_33.png",
+      "mascot_34.png",
+      "mascot_35.png"
+    ]
+  },
+  "meta": {
+    "image": "mascot.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2322,
+      "h": 2064
+    },
+    "scale": "1"
+  }
+}

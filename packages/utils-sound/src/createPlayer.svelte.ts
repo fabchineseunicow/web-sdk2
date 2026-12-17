@@ -11,6 +11,7 @@ function createPlayer<TSoundName extends string, TPlay extends Function>(playerO
 	howl: Howl;
 	createPlay: (options: {
 		howl: Howl;
+		sprite: LoadedAudio<TSoundName>['sprite'];
 		newSound: (value: TSoundName) => GetSound<TSoundName>;
 		getSoundMap: () => GetSoundMap<TSoundName>;
 		initSoundVolume: (soundName: TSoundName) => void;
@@ -44,6 +45,7 @@ function createPlayer<TSoundName extends string, TPlay extends Function>(playerO
 
 	const { play } = playerOptions.createPlay({
 		howl: playerOptions.howl,
+		sprite: playerOptions.loadedAudio.sprite,
 		newSound,
 		getSoundMap: () => soundMap,
 		initSoundVolume: (soundName: TSoundName) => initSoundVolume(soundName),

@@ -14,6 +14,12 @@
 	let oncomplete = $state(() => {});
 
 	context.eventEmitter.subscribeOnMount({
+		bonusSkip: () => {
+			const resolve = oncomplete;
+			oncomplete = () => {};
+			transitioning = false;
+			resolve();
+		},
 		transition: async () => {
 			transitioning = true;
 			await waitForResolve((resolve) => (oncomplete = resolve));

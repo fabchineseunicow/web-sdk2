@@ -8,11 +8,13 @@
 	import { Sprite, SpineProvider, SpineTrack } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
+	import { reelFrameForBoard } from '../game/reelFrame';
 
 	const context = getContext();
 	const SPINE_SCALE = { width: 0.62, height: 0.62 };
-	const SPRITE_SCALE = { width: 1.25, height: 1.2 };
 	const POSITION_ADJUSTMENT = 1.01;
+	const board = $derived(context.stateGameDerived.boardLayout());
+	const frame = $derived(reelFrameForBoard(board.width, board.height));
 
 	type AnimationName = 'reelhouse_glow_start' | 'reelhouse_glow_idle' | 'reelhouse_glow_exit';
 
@@ -34,10 +36,10 @@
 	<SpineProvider
 		zIndex={-1}
 		key="reelhouse"
-		x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-		y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-		width={context.stateGameDerived.boardLayout().width * SPINE_SCALE.width}
-		height={context.stateGameDerived.boardLayout().height * SPINE_SCALE.height}
+		x={board.x * POSITION_ADJUSTMENT}
+		y={board.y * POSITION_ADJUSTMENT}
+		width={board.width * SPINE_SCALE.width}
+		height={board.height * SPINE_SCALE.height}
 	>
 		<SpineTrack
 			trackIndex={0}
@@ -63,19 +65,10 @@
 {/if}
 
 <Sprite
-	key="frame_bg.png"
+	key="reelFrame"
 	anchor={0.5}
-	x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-	y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-	width={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.width}
-	height={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.height}
-/>
-
-<Sprite
-	key="frame_edge.png"
-	anchor={0.5}
-	x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-	y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-	width={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.width}
-	height={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.height}
+	x={board.x + frame.shiftX}
+	y={board.y + frame.shiftY}
+	width={frame.width}
+	height={frame.height}
 />

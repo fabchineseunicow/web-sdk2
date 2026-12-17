@@ -29,6 +29,16 @@
 	let show = $state(true);
 
 	context.eventEmitter.subscribeOnMount({
+		bonusSkip: () => {
+			const symbols = [...context.stateGame.stickySymbols];
+			show = false;
+			context.stateGame.stickySymbols = [];
+			for (const symbol of symbols) {
+				const resolve = symbol.oncomplete;
+				symbol.oncomplete = () => {};
+				resolve?.();
+			}
+		},
 		stickyBoardShow: () => (show = true),
 		stickyBoardHide: () => (show = false),
 		stickyBoardNew: async (emitterEvent) => {

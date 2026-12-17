@@ -19,6 +19,7 @@
 		"lint": "eslint *.ts*"
 	},
 	"devDependencies": {
+		"@sveltejs/adapter-static": "^3.0.10",
 		"@sveltejs/package": "2.3.10",
 		"@sveltejs/vite-plugin-svelte": "5.0.3",
 		"chromatic": "11.26.1",
@@ -27,9 +28,9 @@
 		"config-vite": "workspace:*",
 		"eslint": "9.21.0",
 		"eslint-config-custom": "workspace:*",
+		"eventemitter3": "5.0.1",
 		"prettier": "3.5.2",
-		"prettier-plugin-svelte": "3.3.3",
-		"eventemitter3": "5.0.1"
+		"prettier-plugin-svelte": "3.3.3"
 	},
 	"dependencies": {
 		"@barvynkoa/particle-emitter": "0.0.1",

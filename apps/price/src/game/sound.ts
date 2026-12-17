@@ -34,6 +34,8 @@ export type SoundEffectName =
 	| 'sfx_reel_stop_5'
 	| 'sfx_royals_landing'
 	| 'sfx_scatter_reveal'
+	| 'sfx_scatter_drop'
+	| 'sfx_wild_drop'
 	| 'sfx_scatter_stop_1'
 	| 'sfx_scatter_stop_2'
 	| 'sfx_scatter_stop_3'

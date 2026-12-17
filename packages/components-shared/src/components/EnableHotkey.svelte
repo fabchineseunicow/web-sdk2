@@ -12,6 +12,8 @@
 	const getValidElement = (e: KeyboardEvent) =>
 		!EXCLUDED_TAGS.includes(e?.target?.tagName?.toLowerCase());
 
+	const preventZoom = (e: Event) => e.preventDefault();
+
 	function handleKeydown(e: KeyboardEvent) {
 		if (getValidElement(e)) {
 			const isSpace = e.key === ' ';
@@ -33,10 +35,12 @@
 	onMount(() => {
 		window.addEventListener('keydown', handleKeydown);
 		window.addEventListener('keyup', handleKeyup);
+		window.addEventListener('gesturestart', preventZoom);
 	});
 
 	onDestroy(() => {
 		window.removeEventListener('keydown', handleKeydown);
 		window.removeEventListener('keyup', handleKeyup);
+		window.removeEventListener('gesturestart', preventZoom);
 	});
 </script>

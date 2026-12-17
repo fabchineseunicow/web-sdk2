@@ -8,9 +8,13 @@ export const fetcher = (options: {
 
 	return (options.fetch ?? fetch)(endpoint, {
 		method,
-		headers: {
-			'Content-Type': 'application/json',
-		},
-		...(method === 'GET' ? {} : { body: JSON.stringify(variables) }),
+		...(method === 'GET'
+			? {}
+			: {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(variables),
+				}),
 	});
 };

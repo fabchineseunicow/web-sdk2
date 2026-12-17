@@ -89,6 +89,12 @@ type BookEventWinCap = {
 	amount: number;
 };
 
+type BookEventWincap = {
+	index: number;
+	type: 'wincap';
+	amount: number;
+};
+
 type BookEventNewExpandingWilds = {
 	index: number;
 	type: 'newExpandingWilds';
@@ -133,6 +139,7 @@ export type BookEvent =
 	| BookEventNewExpandingWilds
 	| BookEventUpdateExpandingWilds
 	| BookEventWinCap
+	| BookEventWincap
 	| BookEventNewStickySymbols
 	// customised
 	| BookEventCreateBonusSnapshot;

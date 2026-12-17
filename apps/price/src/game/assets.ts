@@ -13,37 +13,21 @@ export default {
 		src: new URL('../../assets/sprites/pressToContinueText/MM_pressanywhere.json', import.meta.url).href,
 		preload: true,
 	},
-	H1: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/symbols/symbols.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/symbols/h1.json', import.meta.url).href,
-			scale: 2,
-		},
+	h1: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/h1/h1.json', import.meta.url).href,
 	},
-	H2: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/symbols/symbols.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/symbols/h2.json', import.meta.url).href,
-			scale: 2,
-		},
+	h2: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/h2/h2.json', import.meta.url).href,
 	},
-	H3: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/symbols/symbols.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/symbols/h3.json', import.meta.url).href,
-			scale: 2,
-		},
+	h3: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/h3/h3.json', import.meta.url).href,
 	},
-	H4: {
-		type: 'spine',
-		src: {
-			atlas: new URL('../../assets/spines/symbols/symbols.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/symbols/h4.json', import.meta.url).href,
-			scale: 2,
-		},
+	h4: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/h4/h4.json', import.meta.url).href,
 	},
 	H5: {
 		type: 'spine',
@@ -129,9 +113,81 @@ export default {
 		type: 'sprites',
 		src: new URL('../../assets/sprites/reelsFrame/reels_frame.json', import.meta.url).href,
 	},
+	reelFrame: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/reelsFrame/reel-frame.webp', import.meta.url).href,
+	},
+	bigWinTitle: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/winTitles/bigWin.webp', import.meta.url).href,
+	},
+	megaWinTitle: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/winTitles/megaWin.webp', import.meta.url).href,
+	},
+	epicWinTitle: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/winTitles/epicWin.webp', import.meta.url).href,
+	},
+	maxWinTitle: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/winTitles/maxWin.webp', import.meta.url).href,
+	},
+	mult2x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult2x.webp', import.meta.url).href,
+	},
+	mult3x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult3x.webp', import.meta.url).href,
+	},
+	mult4x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult4x.webp', import.meta.url).href,
+	},
+	mult5x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult5x.webp', import.meta.url).href,
+	},
+	mult10x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult10x.webp', import.meta.url).href,
+	},
+	mult20x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult20x.webp', import.meta.url).href,
+	},
+	mult50x: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/mult50x.webp', import.meta.url).href,
+	},
+	multMax: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/multiplier/multMax.webp', import.meta.url).href,
+	},
 	payFrame: {
 		type: 'sprite',
-		src: new URL('../../assets/sprites/payFrame/payFrame.png', import.meta.url).href,
+		src: new URL('../../assets/sprites/payFrame/payFrame.webp', import.meta.url).href,
+	},
+	l1: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/symbols/l1.webp', import.meta.url).href,
+	},
+	l2: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/symbols/l2.webp', import.meta.url).href,
+	},
+	l3: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/symbols/l3.webp', import.meta.url).href,
+	},
+	l4: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/symbols/l4.webp', import.meta.url).href,
+	},
+	l5: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/symbols/l5.webp', import.meta.url).href,
 	},
 	anticipation: {
 		type: 'spine',
@@ -144,6 +200,15 @@ export default {
 	goldFont: {
 		type: 'font',
 		src: new URL('../../assets/fonts/goldFont/mm_gold.xml', import.meta.url).href,
+	},
+	winCountFont: {
+		type: 'font',
+		src: new URL('../../assets/fonts/winCount/winCount.xml', import.meta.url).href,
+	},
+	robotoBold: {
+		type: 'font',
+		src: new URL('../../assets/fonts/roboto/Roboto-Bold.ttf', import.meta.url).href,
+		preload: true,
 	},
 	goldBlur: {
 		type: 'font',
@@ -276,6 +341,42 @@ export default {
 		type: 'spriteSheet',
 		src: new URL('../../assets/sprites/coin/SD2_Coin.json', import.meta.url).href,
 	},
+	mascot: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/mascot/mascot.json', import.meta.url).href,
+	},
+	scatter: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/scatter/scatter.json', import.meta.url).href,
+	},
+	wild: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/wild/wild.json', import.meta.url).href,
+	},
+	cheeseHover: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/cheeseHover/cheeseHover.json', import.meta.url).href,
+	},
+	cheeseFly: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/cheeseFly/cheeseFly.json', import.meta.url).href,
+	},
+	cheeseDrop: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/cheeseDrop/cheeseDrop.json', import.meta.url).href,
+	},
+	winHalo: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/winHalo/winHalo.json', import.meta.url).href,
+	},
+	wildExpand: {
+		type: 'spriteSheet',
+		src: new URL('../../assets/sprites/wildExpand/wildExpand.json', import.meta.url).href,
+	},
+	bonusFrame: {
+		type: 'sprite',
+		src: new URL('../../assets/sprites/bonusFrame/bonus-frame.webp', import.meta.url).href,
+	},
 	sound: {
 		type: 'audio',
 		src: new URL('../../assets/audio/sounds.json', import.meta.url).href,
@@ -290,7 +391,7 @@ export default {
 		src: {
 			skeleton: new URL('../../assets/spines/symbolsSpecial/symbols.json', import.meta.url).href,
 			atlas: new URL('../../assets/spines/symbolsSpecial/symbols.atlas', import.meta.url).href,
-			scale: 2,
+			scale: 1,
 		},
 	},
 } as const;

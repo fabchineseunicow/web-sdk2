@@ -10,5 +10,11 @@ export const stateI18nDerived = {
 		stateI18n.i18n.load(lang, messages as Messages);
 		stateI18n.i18n.activate(lang);
 	},
-	translate: (value: string) => stateI18n.i18n._(stateI18n.i18n.t(value)),
+	translate: (value: string) => {
+		const messages = stateI18n.i18n.messages as Record<string, unknown>;
+		const compiled = messages?.[value];
+		if (compiled == null) return value;
+		if (typeof compiled === 'string') return compiled;
+		return stateI18n.i18n._(value);
+	},
 };

@@ -7,6 +7,7 @@ export type EmitterEventUi =
 	| { type: 'hotKeyEscape' }
 	| { type: 'stopButtonClick' }
 	| { type: 'stopButtonEnable' }
+	| { type: 'anticipationSkip' }
 	| { type: 'uiShow' }
 	| { type: 'uiHide' }
 	| { type: 'drawerUnfold' }
@@ -35,19 +36,24 @@ export type ButtonIcon =
 	| 'soundOff'
 	| 'menuExit';
 
+export type UiButtonProps = Partial<ButtonProps> & {
+	displaySize?: { width: number; height: number };
+	hideActiveBadge?: boolean;
+};
+
 export type LayoutUiProps = {
 	gameName: Snippet;
 	logo: Snippet;
-	amountBalance: Snippet<[{ stacked?: boolean }]>;
-	amountWin: Snippet<[{ stacked?: boolean }]>;
+	amountBalance: Snippet<[{ stacked?: boolean; labelFontSize?: number; valueFontSize?: number }]>;
+	amountWin: Snippet<[{ stacked?: boolean; labelFontSize?: number; valueFontSize?: number }]>;
 	amountBet: Snippet<[{ stacked?: boolean }]>;
-	buttonBuyBonus: Snippet<[Partial<ButtonProps>]>;
-	buttonBet: Snippet<[Partial<ButtonProps>]>;
-	buttonTurbo: Snippet<[Partial<ButtonProps>]>;
-	buttonAutoSpin: Snippet<[Partial<ButtonProps>]>;
-	buttonIncrease: Snippet<[Partial<ButtonProps>]>;
-	buttonDecrease: Snippet<[Partial<ButtonProps>]>;
-	buttonMenu: Snippet<[Partial<ButtonProps>]>;
+	buttonBuyBonus: Snippet<[UiButtonProps]>;
+	buttonBet: Snippet<[UiButtonProps]>;
+	buttonTurbo: Snippet<[UiButtonProps]>;
+	buttonAutoSpin: Snippet<[UiButtonProps]>;
+	buttonIncrease: Snippet<[UiButtonProps]>;
+	buttonDecrease: Snippet<[UiButtonProps]>;
+	buttonMenu: Snippet<[UiButtonProps]>;
 	buttonMenuClose: Snippet<[Partial<ButtonProps>]>;
 	buttonPayTable: Snippet<[Partial<ButtonProps>]>;
 	buttonGameRules: Snippet<[Partial<ButtonProps>]>;

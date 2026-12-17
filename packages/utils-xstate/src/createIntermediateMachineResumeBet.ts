@@ -32,6 +32,9 @@ export const createIntermediateMachineResumeBet = (actors: {
 						],
 						onError: [
 							{
+								actions: ({ event }) => {
+									console.error('resumeBet failed', event);
+								},
 								target: 'end',
 							},
 						],

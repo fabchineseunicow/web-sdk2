@@ -1,41 +1,28 @@
 <script lang="ts">
-	import { SpineProvider, SpineTrack } from 'pixi-svelte';
-	import { stateBetDerived } from 'state-shared';
+    import type { StickySymbol } from '../game/stateGame.svelte';
 
-	import SymbolPrize from './SymbolPrize.svelte';
-	import { SYMBOL_SIZE } from '../game/constants';
-	import type { StickySymbol } from '../game/stateGame.svelte';
+    type Props = {
+       stickySymbol: StickySymbol;
+    };
 
-	const STICKY_SYMBOL_ANIMATION_MAP = {
-		hit: 'scatter_hit',
-		open: 'scatter_open',
-		idle: 'scatter_loop',
-		win: 'scatter_trigger',
-	} as const;
+    const props: Props = $props();
 
-	type Props = {
-		x?: number;
-		y?: number;
-		stickySymbol: StickySymbol;
-	};
+    // Kill the mode by immediately finishing every event sent to this symbol
+    $effect(() => {
+        if (props.stickySymbol) {
+            console.log("!!! GAME MODE BYPASS: Force-killing sticky symbol logic");
 
-	const props: Props = $props();
+            // Immediately signal completion so the RGS moves to the next state
+            props.stickySymbol.oncomplete?.();
+
+            // If the engine keeps trying to open it, keep killing it
+            const interval = setInterval(() => {
+                if (props.stickySymbol.state !== 'idle') {
+                    props.stickySymbol.oncomplete?.();
+                }
+            }, 10);
+
+            return () => clearInterval(interval);
+        }
+    });
 </script>
-
-<SpineProvider x={props.x} y={props.y} key="symbols" height={SYMBOL_SIZE}>
-	<SpineTrack
-		trackIndex={0}
-		animationName={STICKY_SYMBOL_ANIMATION_MAP[props.stickySymbol.state]}
-		timeScale={stateBetDerived.timeScale()}
-		loop={props.stickySymbol.state === 'idle'}
-		listener={{
-			complete: () => {
-				props.stickySymbol.oncomplete();
-			},
-		}}
-	/>
-</SpineProvider>
-
-{#if props.stickySymbol.isOpen}
-	<SymbolPrize x={props.x} y={props.y} prize={props.stickySymbol.prize.prize} />
-{/if}

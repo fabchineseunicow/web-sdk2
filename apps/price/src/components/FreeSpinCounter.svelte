@@ -49,13 +49,31 @@
 	const counterPosition = $derived({ x: titleSizes.width / 2, y: titleSizes.height });
 
 	context.eventEmitter.subscribeOnMount({
-		freeSpinCounterShow: () => (show = true),
-		freeSpinCounterHide: () => (show = false),
-		freeSpinCounterUpdate: (emitterEvent) => {
-			if (emitterEvent.current !== undefined) current = emitterEvent.current;
-			if (emitterEvent.total !== undefined) total = emitterEvent.total;
-		},
-	});
+	freeSpinCounterShow: () => {
+		show = true;
+	},
+
+	freeSpinCounterHide: () => {
+		show = false;
+	},
+
+	freeSpinCounterUpdate: (emitterEvent) => {
+		if (emitterEvent.total !== undefined) {
+			total = emitterEvent.total;
+		}
+
+		if (emitterEvent.current !== undefined) {
+			const display = Math.min(
+				emitterEvent.current + 1,
+				emitterEvent.total ?? Infinity
+			);
+
+			current = display;
+		}
+	},
+});
+
+
 </script>
 
 <MainContainer>

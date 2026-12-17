@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<font>
+  <info face="winCount" size="189" bold="0" italic="0" charset="" unicode="" stretchH="189" smooth="1" aa="1" padding="0,0,0,0" spacing="0,0" outline="0"/>
+  <common lineHeight="189" base="189" scaleW="1621" scaleH="193" pages="1" packed="0"/>
+  <pages>
+    <page id="0" file="winCount.webp"/>
+  </pages>
+  <chars count="12">
+    <char id="48" x="2" y="2" width="145" height="189" xoffset="0" yoffset="0" xadvance="151"/>
+    <char id="49" x="149" y="2" width="125" height="189" xoffset="0" yoffset="0" xadvance="131"/>
+    <char id="50" x="276" y="2" width="170" height="189" xoffset="0" yoffset="0" xadvance="176"/>
+    <char id="51" x="448" y="2" width="162" height="189" xoffset="0" yoffset="0" xadvance="168"/>
+    <char id="52" x="612" y="2" width="160" height="189" xoffset="0" yoffset="0" xadvance="166"/>
+    <char id="53" x="774" y="2" width="162" height="189" xoffset="0" yoffset="0" xadvance="168"/>
+    <char id="54" x="938" y="2" width="133" height="189" xoffset="0" yoffset="0" xadvance="139"/>
+    <char id="55" x="1073" y="2" width="165" height="189" xoffset="0" yoffset="0" xadvance="171"/>
+    <char id="56" x="1240" y="2" width="160" height="189" xoffset="0" yoffset="0" xadvance="166"/>
+    <char id="57" x="1402" y="2" width="141" height="189" xoffset="0" yoffset="0" xadvance="147"/>
+    <char id="44" x="1545" y="144" width="36" height="47" xoffset="0" yoffset="142" xadvance="42"/>
+    <char id="46" x="1583" y="157" width="36" height="34" xoffset="0" yoffset="155" xadvance="42"/>
+  </chars>
+</font>

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { OnMount } from 'components-shared';
-	import { SECOND } from 'constants-shared/time';
+	import { OnPressFullScreen } from 'components-layout';
+	import { OnHotkey } from 'components-shared';
 
 	import { getContext } from '../game/context';
 	import Anticipation from './Anticipation.svelte';
@@ -9,25 +9,15 @@
 	const hasAnticipation = $derived(
 		context.stateGame.board.some((reel) => reel.reelState.anticipating),
 	);
+
+	const skipBait = () => {
+		context.stateGameDerived.skipBaitToNextReel();
+	};
 </script>
 
 {#if hasAnticipation}
-	<OnMount
-		onmount={() => {
-			context.eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_anticipation' });
-			context.eventEmitter.broadcast({
-				type: 'soundFade',
-				name: 'sfx_anticipation',
-				from: 0,
-				to: 1,
-				duration: SECOND,
-			});
-
-			return () => {
-				context.eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });
-			};
-		}}
-	/>
+	<OnPressFullScreen onpress={skipBait} />
+	<OnHotkey hotkey="Space" onpress={skipBait} />
 {/if}
 
 {#each context.stateGame.board as reel}

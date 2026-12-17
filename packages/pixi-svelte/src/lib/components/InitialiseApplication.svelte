@@ -4,6 +4,7 @@
 	import { devicePixelRatio } from 'svelte/reactivity/window';
 
 	import { getContextApp } from '../context.svelte';
+	import { isAppleTouchDevice, isPhoneClassDevice } from '../device';
 	import { preloadFont } from '../utils.svelte';
 
 	type Props = { children: Snippet };
@@ -18,17 +19,20 @@
 		PIXI.Assets.reset();
 
 		await preloadFont();
+		const tight = isPhoneClassDevice() || isAppleTouchDevice();
+		const dpr = devicePixelRatio.current || window.devicePixelRatio || 1;
 		context.stateApp.pixiApplication = new PIXI.Application<PIXI.Renderer<HTMLCanvasElement>>();
 		await context.stateApp.pixiApplication.init({
 			autoDensity: true,
 			backgroundAlpha: 0,
-			hello: true,
+			hello: !tight,
 			multiView: false,
-			antialias: true,
+			// MSAA plus a 3x framebuffer is a common Safari tab kill on iPhone 12.
+			antialias: !tight,
 			clearBeforeRender: true,
-			preference: 'webgpu',
-			powerPreference: 'high-performance',
-			resolution: devicePixelRatio.current,
+			preference: tight ? 'webgl' : 'webgpu',
+			powerPreference: tight ? 'low-power' : 'high-performance',
+			resolution: tight ? Math.min(dpr, 2) : dpr,
 			resizeTo: window,
 		});
 

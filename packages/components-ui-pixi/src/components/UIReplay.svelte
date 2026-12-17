@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { EnableSpaceHold } from 'components-shared';
+	import { OnHotkey } from 'components-shared';
+	import { Button } from 'components-pixi';
+	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { MainContainer } from 'components-layout';
+	import { stateBet, stateBetDerived, stateUi } from 'state-shared';
+	import { BLACK } from 'constants-shared/colors';
 
 	import UiFadeContainer from './UiFadeContainer.svelte';
 	import LabelWin from './LabelWin.svelte';
@@ -7,17 +12,14 @@
 	import ButtonPayTable from './ButtonPayTable.svelte';
 	import ButtonGameRules from './ButtonGameRules.svelte';
 	import ButtonSettings from './ButtonSettings.svelte';
-	import ButtonTurbo from './ButtonTurbo.svelte';
 	import ButtonMenu from './ButtonMenu.svelte';
 	import ButtonMenuClose from './ButtonMenuClose.svelte';
 	import ButtonSoundSwitch from './ButtonSoundSwitch.svelte';
-	import { stateUi } from 'state-shared';
-	import { BLACK } from 'constants-shared/colors';
-	import { MainContainer } from 'components-layout';
-	import { Container, Rectangle } from 'pixi-svelte';
+	import LabelFreeSpinCounter from './LabelFreeSpinCounter.svelte';
 	import { getContext } from '../context';
 	import type { LayoutUiProps } from '../types';
-	import LabelFreeSpinCounter from './LabelFreeSpinCounter.svelte';
+	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
+	import { i18nDerived } from '../i18n/i18nDerived';
 
 	type Props = {
 		gameName: LayoutUiProps['gameName'];
@@ -26,9 +28,24 @@
 
 	const props: Props = $props();
 	const context = getContext();
+	const sizes = { width: UI_BASE_SIZE * 1.6, height: UI_BASE_SIZE };
+
+	const replayAgain = () => {
+		if (!context.stateXstateDerived.isIdle()) return;
+		if (!stateBet.replayRound) return;
+		stateBet.winBookEventAmount = 0;
+		stateBet.betToResume = JSON.parse(JSON.stringify({
+			...stateBet.replayRound,
+			event: '0',
+			active: true,
+		}));
+		context.eventEmitter.broadcast({ type: 'resumeBet' });
+	};
+
+	const multiplier = $derived(stateBetDerived.betCostMultiplier());
 </script>
 
-<EnableSpaceHold />
+<OnHotkey hotkey="Space" onpress={replayAgain} />
 
 <UiFadeContainer>
 	<Container x={20}>
@@ -62,20 +79,52 @@
 			<LabelBet stacked />
 		</Container>
 
+		{#if multiplier !== 1}
+			<Container
+				x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5}
+				y={context.stateLayoutDerived.mainLayoutStandard().height - 95}
+			>
+				<Text
+					anchor={0.5}
+					text={`${multiplier}x applied`}
+					style={{
+						fill: 0xffffff,
+						fontSize: UI_BASE_FONT_SIZE,
+						fontFamily: 'proxima-nova',
+						fontWeight: '600',
+					}}
+				/>
+			</Container>
+		{/if}
+
+		<Container
+			x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5 + 220}
+			y={context.stateLayoutDerived.mainLayoutStandard().height - 150}
+		>
+			<Button {sizes} onpress={replayAgain} disabled={!context.stateXstateDerived.isIdle()}>
+				{#snippet children({ center })}
+					<Container {...center}>
+						<Text
+							anchor={0.5}
+							text={i18nDerived.replay()}
+							style={{
+								fill: 0xffffff,
+								fontSize: UI_BASE_FONT_SIZE,
+								fontFamily: 'proxima-nova',
+								fontWeight: '700',
+							}}
+						/>
+					</Container>
+				{/snippet}
+			</Button>
+		</Container>
+
 		<Container
 			x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5 - 350}
 			y={context.stateLayoutDerived.mainLayoutStandard().height - 270 - 15}
 			scale={0.7}
 		>
 			<ButtonMenu />
-		</Container>
-
-		<Container
-			x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5 - 350}
-			y={context.stateLayoutDerived.mainLayoutStandard().height - 150 - 15}
-			scale={0.7}
-		>
-			<ButtonTurbo />
 		</Container>
 	</MainContainer>
 

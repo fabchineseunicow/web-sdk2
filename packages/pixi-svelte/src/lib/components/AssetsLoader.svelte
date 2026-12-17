@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import * as PIXI from 'pixi.js';
 
 	import { getContextApp } from '../context.svelte';
-	import { getProcessed } from '../assetLoad';
-	import type { LoadedAssets, RawAsset } from '../types';
+	import { getProcessed, loadRawAsset } from '../assetLoad';
+	import { textureEdgeLimit } from '../device';
+	import type { LoadedAssets } from '../types';
 
 	type Props = { children: Snippet };
 
@@ -29,31 +29,39 @@
 			: [],
 	);
 
-	let counter = 0;
+	const loadAssets = async (nameList: string[], trackProgress = false) => {
+		let finished = 0;
+		const loadedAssetsArray: (LoadedAssets | undefined)[] = [];
+		const maxEdge = textureEdgeLimit();
+		// Phones decode one sheet at a time. Parallel decodes of the large symbol sheets
+		// are what kills the Safari tab on an iPhone 12.
+		const concurrency = maxEdge ? 1 : nameList.length;
 
-	const onProgress = (value: number) => {
-		if (preLoaded && value === 1) {
-			counter = counter + 1;
-			const ratio = counter / assetNameList.length;
-			context.stateApp.loadingProgress = ratio * 100;
-		}
-	};
-
-	const loadAssets = async (nameList: string[]) => {
-		const loadedAssetsArray = await Promise.all(
-			nameList.map(async (key) => {
-				try {
-					const { type, src } = context.stateApp.assets![key];
-					const loadSrc =
-						type === 'spine' ? Object.values(src).filter((item) => typeof item === 'string') : src;
-					const rawAsset = await PIXI.Assets.load<RawAsset>(loadSrc, onProgress);
-					const processed = getProcessed({ key, rawAsset, type, src });
-					return processed;
-				} catch (error) {
-					console.error(error);
+		const loadOne = async (index: number) => {
+			const key = nameList[index];
+			try {
+				const { type, src } = context.stateApp.assets![key];
+				const rawAsset = await loadRawAsset({ type, src, maxEdge });
+				loadedAssetsArray[index] = getProcessed({ key, rawAsset, type, src });
+			} catch (error) {
+				console.error(error);
+			} finally {
+				if (trackProgress && nameList.length > 0) {
+					finished += 1;
+					context.stateApp.loadingProgress = (finished / nameList.length) * 100;
 				}
-			}),
-		);
+			}
+		};
+
+		let next = 0;
+		const workers = Array.from({ length: Math.min(concurrency, nameList.length) }, async () => {
+			while (next < nameList.length) {
+				const index = next;
+				next += 1;
+				await loadOne(index);
+			}
+		});
+		await Promise.all(workers);
 
 		return loadedAssetsArray.reduce(
 			(acc, cur) => ({
@@ -80,13 +88,14 @@
 		if (!context.stateApp.loaded && preLoaded) {
 			(async () => {
 				if (assetNameList.length > 0) {
-					const postLoadedAssets = await loadAssets(assetNameList);
+					const postLoadedAssets = await loadAssets(assetNameList, true);
 					if (postLoadedAssets)
 						context.stateApp.loadedAssets = {
 							...context.stateApp.loadedAssets,
 							...postLoadedAssets,
 						};
 				}
+				context.stateApp.loadingProgress = 100;
 				context.stateApp.loaded = true;
 			})();
 		}

@@ -84,7 +84,7 @@ const DEFAULT_BET_MODE_META = {
 	},
 	SUPERSPIN: {
 		mode: 'SUPERSPIN',
-		costMultiplier: 25,
+		costMultiplier: 3,
 		type: 'activate',
 		parent: '',
 		children: '',
@@ -100,20 +100,20 @@ const DEFAULT_BET_MODE_META = {
 				'https://test-fart-cdn-bucket.s3.ap-southeast-2.amazonaws.com/1_9_97/betModes/button_activate.webp',
 		},
 		text: {
-			title: 'SAMURAI SPIN',
+			title: 'Goobz Spins',
 			dialog:
-				'All game features are boosted when activated for 25x the player bet amount. SAMURAI SPIN remains active until disabled by the player.',
-			description: 'SAMURAI SPIN is AWESOME! ',
+				'Goobz Spins stays active until disabled and costs 3x the base play amount. While active, Free Spins are 5x more likely to trigger.',
+			description: '5x more likely to trigger Free Spins.',
 			button: 'ACTIVATE',
-			betAmountLabel: 'SAMURAI SPIN',
-			tickerIdle: 'SAMURAI SPIN IS ACTIVE',
+			betAmountLabel: 'GOOBZ SPINS',
+			tickerIdle: 'GOOBZ SPINS IS ACTIVE',
 			tickerSpin: 'GOOD LUCK',
 			bannerText: 'example banner text',
 		},
 	},
 	BONUS: {
 		mode: 'BONUS',
-		costMultiplier: 100,
+		costMultiplier: 150,
 		type: 'buy',
 		parent: '',
 		children: '',
@@ -183,7 +183,7 @@ const DEFAULT_GAME_RULE_META = {
 				},
 				{
 					title: 'FREE SPINS',
-					text: 'Scatter Symbols are on all reels. If at least 3 Scatters land in a spin sequence, FREE SPINS is triggered. 3 Scatters award 8 FREE SPINS. 4 Scatters award 12 FREE SPINS. 5 Scatters award 16 FREE SPINS. ',
+					text: 'Scatter Symbols are on all reels. If at least 3 Scatters land in a spin sequence, FREE SPINS is triggered. 3 Scatters award 8 FREE SPINS. 4 Scatters award 12 FREE SPINS. 5 Scatters award 15 FREE SPINS. ',
 					image: 'https://staging-1-0.twist-game.app/_app/immutable/assets/wild.ac78fbf6.png',
 					imagePosition: 'left',
 					row: 1,
@@ -191,7 +191,7 @@ const DEFAULT_GAME_RULE_META = {
 				},
 				{
 					title: 'FREE SPINS RETRIGGER',
-					text: 'During FREE SPINS, Scatter Symbols are on all reels. If at least 3 Scatters land in a spin sequence, additional FREE SPINS rounds are triggered. 3 Scatters award 4 additional FREE SPINS. 4 Scatters award 6 additional FREE SPINS. 5 Scatters award 8 additional FREE SPINS. ',
+					text: 'Free Spins cannot be retriggered. Additional Scatter symbols during Free Spins do not award extra Free Spins.',
 					image: 'https://staging-1-0.twist-game.app/_app/immutable/assets/wild.ac78fbf6.png',
 					imagePosition: 'left',
 					row: 2,
@@ -333,7 +333,7 @@ const DEFAULT_GAME_RULE_META = {
 			containers: [
 				{
 					title: '',
-					text: 'Malfunction voids all pays and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted bets. The theoretical expected return is calculated over many spins. Movement of reels are not representative of any physical device, and is for illustrative purposes only. TM and \u00a9 2023 Twist Gaming.',
+					text: 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and \u00a9 2026 Engine.',
 					image: '',
 					row: 0,
 					column: 0,

@@ -1,9 +1,13 @@
+html,
 body {
 	font-family: 'proxima-nova', sans-serif;
 	cursor: default;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	user-select: none;
+	overflow: hidden;
+	touch-action: manipulation;
+	overscroll-behavior: none;
 }
 
 :root {

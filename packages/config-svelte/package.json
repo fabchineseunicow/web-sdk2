@@ -9,14 +9,14 @@
 		"lint": "eslint *.js*"
 	},
 	"devDependencies": {
+		"@sveltejs/adapter-static": "^3.0.10",
 		"eslint": "9.21.0",
 		"eslint-config-custom": "workspace:*",
 		"sass-embedded": "1.85.1"
 	},
 	"dependencies": {
+		"@sveltejs/vite-plugin-svelte": "5.0.3",
 		"svelte": "5.20.5",
-		"vite": "6.2.0",
-		"@sveltejs/adapter-static": "latest",
-		"@sveltejs/vite-plugin-svelte": "5.0.3"
+		"vite": "6.2.0"
 	}
 }

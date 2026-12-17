@@ -83,6 +83,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	let onSpinFinishing: () => void = () => {};
 	let noStop = false;
 	let paddingSize = 0;
+	let skipped = false;
 
 	const getPaddingRawSymbol = ({
 		paddingRawReel,
@@ -184,17 +185,21 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	}) => {
 		let started = false;
 		while (isPreSpinning) {
+			if (!started) {
+				reelState.motion = 'spinning';
+				updateAllReelSymbolState('spin');
+			}
 			const speed = started
 				? reelState.spinOptions().reelSpinSpeed
 				: reelState.spinOptions().reelPreSpinSpeed;
 			const easing = started || isTurboBeforeAll ? linear : backIn;
 			await slideY({ reelY: defaultY, speed, easing });
+			// The real spin aborts this tween without resolving it. If it does
+			// resolve, do not replace the landed symbols with another padding strip.
+			if (!isPreSpinning) return;
 			await preSpinPadding({ preSpinPaddingRawReel });
-			if (!started) {
-				reelState.motion = 'spinning';
-				updateAllReelSymbolState('spin');
-				started = true;
-			}
+			if (!isPreSpinning) return;
+			started = true;
 		}
 	};
 
@@ -229,10 +234,12 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			updateAllReelSymbolState('spin');
 		}
 
-		// Q: When to skip the slideDown?
-		// A: When it's preSpinning(isSpinning) and stop button is clicked(isTurbo) and is noStop is false
-		if (noStop) {
-			await slideDown();
+		// Anticipation (noStop) can be skipped with a click. A reel that has not
+		// reached the slide yet sees `skipped` and lands immediately.
+		if (noStop && !skipped) {
+			await interruptible.add(slideDown);
+		} else if (noStop && skipped) {
+			// land without the long bait slide
 		} else if (stateBet.isTurbo && isSpinning) {
 			// skip
 		} else {
@@ -305,6 +312,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		onSpinFinishing: () => void;
 		previousPaddingSize: number;
 	}) => {
+		isPreSpinning = false;
 		reelState.spinType = prepareToSpinOptions.spinType;
 
 		noStop = prepareToSpinOptions.noStop;
@@ -327,6 +335,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const spin = async () => {
 		isPreSpinning = false;
+		skipped = false;
 
 		await SPIN_MAP[reelState.spinType]();
 
@@ -350,6 +359,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	};
 
 	const stop = () => {
+		skipped = true;
 		interruptible.interrupt();
 	};
 

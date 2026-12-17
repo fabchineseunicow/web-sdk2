@@ -20,6 +20,10 @@
 	{@render props.logo()}
 </Container>
 
+<Container x={24 + context.stateLayoutDerived.canvasSizes().width * 0.15} y={context.stateLayoutDerived.canvasSizes().height * 0.66}>
+	{@render props.buttonBuyBonus({ anchor: { x: 0, y: 0.5 } })}
+</Container>
+
 <MainContainer standard alignVertical="bottom">
 	<Container
 		x={context.stateLayoutDerived.mainLayoutStandard().width * 0.5}
@@ -34,10 +38,6 @@
 	>
 		<Container y={LANDSCAPE_BASE_SIZE * 0.5 - 90} x={85 + 20} scale={0.8}>
 			{@render props.buttonMenu({ anchor: 0.5 })}
-		</Container>
-
-		<Container y={LANDSCAPE_BASE_SIZE * 0.5 - 90} x={220 + 20} scale={0.8}>
-			{@render props.buttonBuyBonus({ anchor: 0.5 })}
 		</Container>
 
 		<Container y={LANDSCAPE_BASE_SIZE * 0.5} x={420} scale={0.8}>

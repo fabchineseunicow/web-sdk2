@@ -1,7 +1,7 @@
 {
 	"sprite": {
-		"bgm_freespin": [0, 69120, true],
-		"bgm_main": [71000, 132452.83446712018, true],
+		"bgm_freespin": [204000, 10],
+		"bgm_main": [71016, 104784],
 		"bgm_winlevel_big": [205000, 8000, true],
 		"bgm_winlevel_epic": [214000, 8000, true],
 		"bgm_winlevel_max": [223000, 8000, true],
@@ -51,13 +51,12 @@
 		"tumble_win_2": [396000, 1134.671201814058],
 		"tumble_win_3": [399000, 1134.8299319727744],
 		"tumble_win_4": [402000, 998.8208616779843],
-		"tumble_win_5": [404000, 989.6145124716327]
+		"tumble_win_5": [404000, 989.6145124716327],
+		"sfx_scatter_drop": [406104, 2592],
+		"sfx_wild_drop": [410116, 580]
 	},
 	"src": [
-		"./assets/audio/sounds.ogg",
-		"./assets/audio/sounds.m4a",
-		"./assets/audio/sounds.mp3",
-		"./assets/audio/sounds.ac3"
+		"./assets/audio/sounds.mp3"
 	],
 	"config": {
 		"bgm_freespin": { "volume": 1 },
@@ -91,6 +90,8 @@
 		"sfx_reel_stop_5": { "volume": 1 },
 		"sfx_royals_landing": { "volume": 1 },
 		"sfx_scatter_reveal": { "volume": 1 },
+		"sfx_scatter_drop": { "volume": 1 },
+		"sfx_wild_drop": { "volume": 1 },
 		"sfx_scatter_stop_1": { "volume": 1 },
 		"sfx_scatter_stop_2": { "volume": 1 },
 		"sfx_scatter_stop_3": { "volume": 1 },

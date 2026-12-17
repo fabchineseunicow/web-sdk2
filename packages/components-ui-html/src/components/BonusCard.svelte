@@ -22,22 +22,27 @@
 
 <style lang="scss">
 	.bonus-card-wrap {
-		padding: 0.5rem;
-		flex-direction: column;
+		box-sizing: border-box;
+		width: min(340px, 100%);
+		flex: 1 1 280px;
+		max-width: 340px;
+		padding: 28px 24px 22px;
 		display: flex;
+		flex-direction: column;
 		justify-content: space-between;
-
-		border-radius: 10px;
-		background: rgba(0, 0, 0, 0.5);
-		text-align: left;
-		min-width: 155px;
-		max-width: 180px;
-		gap: 0.5rem;
+		gap: 22px;
+		border: 2px solid #f2d48a;
+		border-radius: 16px;
+		background: #141414;
+		color: #fff;
+		text-align: center;
+		font-family: proxima-nova, sans-serif;
 	}
 
 	.info {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5em;
+		gap: 10px;
+		flex: 1;
 	}
 </style>

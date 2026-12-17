@@ -6,8 +6,11 @@ import type { EmitterEventFreeSpinOutro } from '../components/FreeSpinOutro.svel
 import type { EmitterEventWin } from '../components/Win.svelte';
 import type { EmitterEventSound } from '../components/Sound.svelte';
 import type { EmitterEventTransition } from '../components/Transition.svelte';
+import type { EmitterEventBonusFly } from '../components/BonusFly.svelte';
 import type { EmitterEventExpandingWilds } from '../components/ExpandingWilds.svelte';
 import type { EmitterEventStickyBoard } from '../components/StickyBoard.svelte';
+
+export type EmitterEventBonusSkip = { type: 'bonusSkip' };
 
 export type EmitterEventGame =
 	| EmitterEventBoard
@@ -18,5 +21,7 @@ export type EmitterEventGame =
 	| EmitterEventFreeSpinOutro
 	| EmitterEventSound
 	| EmitterEventTransition
+	| EmitterEventBonusFly
 	| EmitterEventExpandingWilds
-	| EmitterEventStickyBoard;
+	| EmitterEventStickyBoard
+	| EmitterEventBonusSkip;

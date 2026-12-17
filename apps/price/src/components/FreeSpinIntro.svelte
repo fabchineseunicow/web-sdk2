@@ -26,6 +26,12 @@
 	let oncomplete = $state(() => {});
 
 	context.eventEmitter.subscribeOnMount({
+		bonusSkip: () => {
+			const resolve = oncomplete;
+			oncomplete = () => {};
+			show = false;
+			resolve();
+		},
 		freeSpinIntroShow: () => (show = true),
 		freeSpinIntroHide: () => (show = false),
 		freeSpinIntroUpdate: async (emitterEvent) => {

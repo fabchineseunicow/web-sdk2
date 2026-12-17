@@ -5,7 +5,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { stateBet, stateBetDerived } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfigDerived, stateModal } from 'state-shared';
 
 	import { getContext } from '../context';
 
@@ -26,11 +26,18 @@
 	let stopDisabled = $state(false);
 
 	const bet = () => {
-		if (stateBetDerived.activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = 'BASE';
+		if (!stateBetDerived.isBetCostAvailable()) {
+			stateModal.modal = { name: 'insufficientBalance' };
+			return;
+		}
+		if (stateBetDerived.activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = stateBetDerived.baseBetModeKey();
 		context.eventEmitter.broadcast({ type: 'bet' });
 	};
 
 	const stop = () => {
+		// Bait skip stays available after a slam, and while a round is already paid for.
+		context.eventEmitter.broadcast({ type: 'anticipationSkip' });
+		if (stateConfigDerived.isSlamstopDisabled()) return;
 		if (!stopDisabled) {
 			if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
 			context.eventEmitter.broadcast({ type: 'stopButtonClick' });

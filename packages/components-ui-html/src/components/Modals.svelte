@@ -10,9 +10,11 @@
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';
 	import ModalSettings from './ModalSettings.svelte';
+	import MenuPanel from './MenuPanel.svelte';
 
 	type Props = {
 		version: Snippet;
+		buyBonus?: Snippet;
 	};
 
 	const props: Props = $props();
@@ -20,8 +22,12 @@
 
 <ModalError />
 <ModalBetMenu />
-<ModalBuyBonus />
-<ModalBuyBonusConfirm />
+{#if props.buyBonus}
+	{@render props.buyBonus()}
+{:else}
+	<ModalBuyBonus />
+	<ModalBuyBonusConfirm />
+{/if}
 <ModalAutoSpin />
 <ModalAutoSpinMessage />
 <ModalPayTable>
@@ -31,6 +37,7 @@
 	{@render props.version()}
 </ModalGameRules>
 <ModalSettings />
+<MenuPanel />
 
 <style lang="scss">
 	:global(html) {

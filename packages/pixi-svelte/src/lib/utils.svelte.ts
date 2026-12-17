@@ -58,8 +58,42 @@ export function detectWebGL() {
 	return -1;
 }
 
+const loadLocalFonts = () => {
+	const loads = [400, 600, 700, 800, 900].map((weight) =>
+		document.fonts.load(`${weight} 16px "proxima-nova"`),
+	);
+	loads.push(document.fonts.load('italic 400 16px "proxima-nova"'));
+	return Promise.all(loads);
+};
+
 export const preloadFont = () =>
 	new Promise<void>((resolve) => {
+		const local = document.querySelector('link[data-fonts="local"]');
+		if (local) {
+			const ready = () => {
+				loadLocalFonts()
+					.then(() => resolve())
+					.catch((error) => {
+						console.error(error);
+						resolve();
+					});
+			};
+			const link = local as HTMLLinkElement;
+			if (link.sheet || document.readyState === 'complete') ready();
+			else {
+				link.addEventListener('load', ready, { once: true });
+				link.addEventListener(
+					'error',
+					() => {
+						console.error('Local font stylesheet failed');
+						resolve();
+					},
+					{ once: true },
+				);
+			}
+			return;
+		}
+
 		try {
 			WebFont.load({
 				typekit: {

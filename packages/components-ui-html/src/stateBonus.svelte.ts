@@ -5,5 +5,12 @@ export const stateBonus = $state({
 });
 
 export const stateBonusDerived = {
-	selectedBetModeData: () => stateMeta.betModeMeta[stateBonus.selectedBetModeKey],
+	selectedBetModeData: () => {
+		const key = stateBonus.selectedBetModeKey;
+		return (
+			stateMeta.betModeMeta[key] ??
+			stateMeta.betModeMeta[key.toUpperCase()] ??
+			stateMeta.betModeMeta[key.toLowerCase()]
+		);
+	},
 };

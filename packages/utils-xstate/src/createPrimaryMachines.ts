@@ -7,6 +7,9 @@ import { requestBet, requestEndRound } from 'rgs-requests';
 import type { BaseBet } from './types';
 
 const handleRequestBet = async ({ onError }: { onError: () => void }) => {
+	if (stateUrlDerived.replay()) {
+		return;
+	}
 	try {
 		const data = await requestBet({
 			rgsUrl: stateUrlDerived.rgsUrl(),
@@ -161,7 +164,7 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 	const resumeGame = fromPromise(async () => {
 		const betToResume = stateBet.betToResume as TBet;
 
-		if (betToResume && betToResume.active) {
+		if (betToResume?.state && betToResume.state.length > 0 && (betToResume.active || stateUrlDerived.replay())) {
 			// Optional chaining doesn't work here with build-node. 🤷‍♂️
 			stateBet.betToResume = null;
 

@@ -1,12 +1,9 @@
 <script lang="ts">
 	import { stateBet, stateModal, type BetModeData } from 'state-shared';
-	import { Button } from 'components-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { numberToCurrencyString } from 'utils-shared/amount';
 
-	import BaseIcon from './BaseIcon.svelte';
 	import BonusCard from './BonusCard.svelte';
-	import BaseButtonContent from './BaseButtonContent.svelte';
 	import { stateBonus } from '../stateBonus.svelte';
 	import type { EmitterEventModal } from '../types';
 
@@ -16,6 +13,19 @@
 
 	const props: Props = $props();
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
+
+	const selectMode = (betModeData: BetModeData) => {
+		const totalCost = stateBet.betAmount * betModeData.costMultiplier;
+
+		if (stateBet.balanceAmount < totalCost) {
+			stateModal.modal = { name: 'insufficientBalance' };
+			return;
+		}
+
+		stateBonus.selectedBetModeKey = betModeData.mode;
+		eventEmitter.broadcast({ type: 'buyBonusConfirm' });
+		eventEmitter.broadcast({ type: 'soundPressGeneral' });
+	};
 </script>
 
 {#each props.list as betModeData}
@@ -37,25 +47,19 @@
 
 			{#snippet price()}
 				<div class="price">
-					{`${numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}`}
+					{numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}
 				</div>
 			{/snippet}
 
 			{#snippet button()}
-				<Button
-					onclick={() => {
-						stateBonus.selectedBetModeKey = betModeData.mode;
-						eventEmitter.broadcast({ type: 'buyBonusConfirm' });
-						eventEmitter.broadcast({ type: 'soundPressGeneral' });
-					}}
-					disabled={stateBet.betAmount <= 0 ||
-						stateBet.balanceAmount < stateBet.betAmount * betModeData.costMultiplier}
+				<button
+					class="card-action"
+					type="button"
+					disabled={stateBet.betAmount <= 0}
+					onclick={() => selectMode(betModeData)}
 				>
-					<BaseIcon width="100%" height="2rem" border="2px solid white;" />
-					<BaseButtonContent>
-						<span style="font-size: 1rem;">{betModeData.text.button}</span>
-					</BaseButtonContent>
-				</Button>
+					{betModeData.text.button}
+				</button>
 			{/snippet}
 		</BonusCard>
 	{/if}
@@ -63,18 +67,19 @@
 
 <style lang="scss">
 	.title {
-		font-size: 1rem;
-		line-height: 1rem;
+		font-size: 22px;
+		line-height: 1.15;
+		font-weight: 700;
 		text-align: center;
+		color: #fff;
 	}
 
 	.description {
-		font-size: 0.75rem;
+		font-size: 15px;
+		line-height: 1.4;
 		text-align: center;
-		min-height: 4rem;
+		color: #d7d7d7 !important;
 		white-space: pre-line;
-		display: inline-flex;
-		align-items: center;
 	}
 
 	.description:empty {
@@ -82,9 +87,30 @@
 	}
 
 	.price {
-		font-size: 1rem;
-		line-height: 1rem;
+		margin-top: auto;
+		font-size: 16px;
+		line-height: 1;
+		font-weight: 700;
 		text-align: center;
+		color: #fff;
 		white-space: nowrap;
+	}
+
+	.card-action {
+		width: 100%;
+		min-height: 44px;
+		border: 0;
+		border-radius: 999px;
+		background: #f2d48a;
+		color: #141414 !important;
+		font: 700 15px/1 proxima-nova, sans-serif;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.card-action:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
 	}
 </style>

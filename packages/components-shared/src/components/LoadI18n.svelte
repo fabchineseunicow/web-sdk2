@@ -3,11 +3,8 @@
 	// https://lingui.dev/tutorials/javascript
 	// https://lingui.dev/ref/vite-plugin
 
-	import { stateI18nDerived } from 'state-shared';
-
+	import { stateI18nDerived, stateUrlDerived, stateConfig, type Language } from 'state-shared';
 	import { onMount, type Snippet } from 'svelte';
-
-	import { stateUrlDerived, type Language } from 'state-shared';
 	import type { MessagesMap } from 'utils-shared/i18n';
 
 	type Props = {
@@ -28,8 +25,16 @@
 
 	onMount(() => {
 		try {
-			const messages = loadMessages(stateUrlDerived.lang());
-			stateI18nDerived.init(stateUrlDerived.lang(), messages);
+			const requested: Language =
+				stateConfig.jurisdiction.socialCasino || stateUrlDerived.social()
+					? 'en'
+					: stateUrlDerived.lang();
+			const messages = loadMessages(requested);
+			if (messages) {
+				stateI18nDerived.init(requested, messages);
+			} else {
+				stateI18nDerived.init('en', loadMessages('en') || {});
+			}
 		} catch (error) {
 			console.error("Loading fallback locale 'en' because of error", error);
 			try {

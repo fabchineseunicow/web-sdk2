@@ -5,12 +5,13 @@
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
 	import { App, Text, REM } from 'pixi-svelte';
-	import { stateModal } from 'state-shared';
+	import { stateModal, stateUrlDerived } from 'state-shared';
 
 	import { UI, UiGameName } from 'components-ui-pixi';
 	import { GameVersion, Modals } from 'components-ui-html';
 
 	import { getContext } from '../game/context';
+	import { startSymbolIdle } from '../game/stateGame.svelte';
 	import EnableSound from './EnableSound.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import ResumeBet from './ResumeBet.svelte';
@@ -26,12 +27,35 @@
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
 	import Transition from './Transition.svelte';
 	import ExpandingWilds from './ExpandingWilds.svelte';
+	import CheeseMascot from './CheeseMascot.svelte';
+	import BonusFly from './BonusFly.svelte';
 	import StickyBoard from './StickyBoard.svelte';
+	import BonusSkip from './BonusSkip.svelte';
+	import BonusShop from './BonusShop.svelte';
 	import I18nTest from './I18nTest.svelte';
 
 	const context = getContext();
 
-	onMount(() => (context.stateLayout.showLoadingScreen = true));
+	$effect(() => {
+		const busy = context.stateGame.board.some(
+			(reel) =>
+				reel.reelState.motion !== 'stopped' ||
+				reel.reelState.symbols.some(
+					(symbol) =>
+						symbol.symbolState === 'win' ||
+						symbol.symbolState === 'spin' ||
+						symbol.symbolState === 'land',
+				),
+		);
+		if (busy) context.stateGame.symbolIdle = null;
+	});
+
+	onMount(() => {
+		if (!stateUrlDerived.replay()) {
+			context.stateLayout.showLoadingScreen = true;
+		}
+		return startSymbolIdle();
+	});
 
 	context.eventEmitter.subscribeOnMount({
 		buyBonusConfirm: () => {
@@ -46,12 +70,10 @@
 	<EnableGameActor />
 	<EnablePixiExtension />
 
-	<Background />
-
 	{#if context.stateLayout.showLoadingScreen}
 		<LoadingScreen onloaded={() => (context.stateLayout.showLoadingScreen = false)} />
 	{:else}
-		<ResumeBet />
+		<Background />
 		<!--
 			The reason why <Sound /> is rendered after clicking the loading screen:
 			"Autoplay with sound is allowed if: The user has interacted with the domain (click, tap, etc.)."
@@ -69,15 +91,16 @@
 			<ExpandingWilds />
 			<StickyBoard />
 		</MainContainer>
+		<ResumeBet />
 
 		<UI>
 			{#snippet gameName()}
-				<UiGameName name="PRICE GAME" />
+				<UiGameName name="Goobr Drop" />
 			{/snippet}
 			{#snippet logo()}
 				<Text
 					anchor={{ x: 1, y: 0 }}
-					text="ADD YOUR LOGO"
+					text=""
 					style={{
 						fontFamily: 'proxima-nova',
 						fontSize: REM * 1.5,
@@ -88,6 +111,7 @@
 				/>
 			{/snippet}
 		</UI>
+		<CheeseMascot />
 		<Win />
 		<FreeSpinIntro />
 		{#if ['desktop', 'landscape'].includes(context.stateLayoutDerived.layoutType())}
@@ -95,6 +119,7 @@
 		{/if}
 		<FreeSpinOutro />
 		<Transition />
+		<BonusFly />
 
 		<I18nTest />
 	{/if}
@@ -104,4 +129,9 @@
 	{#snippet version()}
 		<GameVersion version="0.0.0" />
 	{/snippet}
+	{#snippet buyBonus()}
+		<BonusShop />
+	{/snippet}
 </Modals>
+
+<BonusSkip />
